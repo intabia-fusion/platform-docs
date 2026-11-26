@@ -4,30 +4,38 @@ description: Узнайте, как настроить рабочее прост
 ---
 
 import { Image } from 'astro:assets';
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+import ScreenshotSteps from '../../../../components/ScreenshotSteps.astro';
+import Shot from '../../../../components/Shot.astro';
+import registrationEmail from '../../../../assets/screenshots/getting-started/registration-email.png';
+import registrationCode from '../../../../assets/screenshots/getting-started/registration-code.png';
+import registrationWorkspace from '../../../../assets/screenshots/getting-started/registration-workspace.png';
+import registrationPerson from '../../../../assets/screenshots/getting-started/registration-person.png';
 import LocalVideo from "../../../../components/LocalVideo.astro";
 import settingsModules from '../../../../assets/screenshots/huly/settings-modules.png';
-import createNewWorkspace from '../../../../assets/screenshots/huly/new-workspace.png';
 import joinNewWorkspace from '../../../../assets/screenshots/huly/new-join-workplace.png';
 
 
 
 ## Создание первого рабочего пространства
 
-При регистрации аккаунта в "Интабия Платформа" вам будет предложено создать рабочее пространство.
+При регистрации без приглашения в "Интабия Платформа" вам будет предложено создать рабочее пространство.
 
 Ваше рабочее пространство представляет собой виртуальный офис, в котором будет работать ваша команда. Полностью настраиваемое под уникальные потребности вашей команды, рабочее пространство служит центральным хабом для коммуникации, планирования проектов, отслеживания задач и совместной работы.
 
-Придумайте название для вашего рабочего пространства и нажмите `Создать рабочее пространство`.
+Введите адрес электронной почты, отметьте оба согласия и нажмите `Получить код`. Введите код из письма и подтвердите его. Затем укажите название рабочего пространства, имя и фамилию, нажимая `Продолжить` на каждом шаге.
 
+<ScreenshotSteps>
+<Tabs>
+  <TabItem label="1. Электронная почта"><Shot src={registrationEmail} alt="Форма электронной почты и согласий" /></TabItem>
+  <TabItem label="2. Код"><Shot src={registrationCode} alt="Ввод кода подтверждения" /></TabItem>
+  <TabItem label="3. Пространство"><Shot src={registrationWorkspace} alt="Ввод названия рабочего пространства" /></TabItem>
+  <TabItem label="4. Имя"><Shot src={registrationPerson} alt="Ввод имени и фамилии" /></TabItem>
+</Tabs>
+</ScreenshotSteps>
 
-<a href={createNewWorkspace.src} target="_blank" rel="noopener noreferrer">
-<Image 
-src={createNewWorkspace} 
-alt='Создание нового пространства' 
-inferSize
+Если вы прервали регистрацию после подтверждения электронной почты, вернитесь на страницу входа или регистрации. При сохранённой сессии в том же браузере откроется незавершённый шаг регистрации.
 
-/>
-</a>
 
 ## Приглашение участников команды
 

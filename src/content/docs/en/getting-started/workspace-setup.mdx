@@ -4,30 +4,38 @@ description: Learn how to set up your Intabia Platform workspace.
 ---
 
 import { Image } from 'astro:assets';
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+import ScreenshotSteps from '../../../../components/ScreenshotSteps.astro';
+import Shot from '../../../../components/Shot.astro';
+import registrationEmail from '../../../../assets/screenshots/getting-started/registration-email-en.png';
+import registrationCode from '../../../../assets/screenshots/getting-started/registration-code-en.png';
+import registrationWorkspace from '../../../../assets/screenshots/getting-started/registration-workspace-en.png';
+import registrationPerson from '../../../../assets/screenshots/getting-started/registration-person-en.png';
 import LocalVideo from "../../../../components/LocalVideo.astro";
 import settingsModules from '../../../../assets/screenshots/huly/settings-modules.png';
-import createNewWorkspace from '../../../../assets/screenshots/huly/new-workspace.png';
 import joinNewWorkspace from '../../../../assets/screenshots/huly/new-join-workplace.png';
 
 
 
 ## Creating your first workspace
 
-When you first sign up for an account on Intabia Platform, you will be prompted to create a workspace.
+When you sign up for an account on Intabia Platform without an invitation, you will be prompted to create a workspace.
 
 Your workspace represents the virtual office where your team will be working. Fully customizable to your team's unique needs, your workspace serves as a central hub for communication, project planning, task tracking and collaboration.
 
-Come up with a name for your workspace and click `Create workspace`.
+Enter your email address, select both consent checkboxes and click `Get code`. Enter the code from the email and confirm it. Then enter your workspace name, first name and last name, clicking `Continue` at each step.
 
+<ScreenshotSteps>
+<Tabs>
+  <TabItem label="1. Email"><Shot src={registrationEmail} alt="Email and consent form" /></TabItem>
+  <TabItem label="2. Code"><Shot src={registrationCode} alt="Entering the confirmation code" /></TabItem>
+  <TabItem label="3. Workspace"><Shot src={registrationWorkspace} alt="Entering the workspace name" /></TabItem>
+  <TabItem label="4. Name"><Shot src={registrationPerson} alt="Entering a first and last name" /></TabItem>
+</Tabs>
+</ScreenshotSteps>
 
-<a href={createNewWorkspace.src} target="_blank" rel="noopener noreferrer">
-<Image 
-src={createNewWorkspace} 
-alt='Creating new workspace' 
-inferSize
+If you interrupted registration after confirming your email address, return to the sign-in or sign-up page. If your session is still active in the same browser, the unfinished registration step will open.
 
-/>
-</a>
 
 ## Inviting team members
 
