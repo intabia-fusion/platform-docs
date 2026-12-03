@@ -758,6 +758,11 @@ export default defineConfig({
               },
             ],
           },
+          {
+            label: 'Релизы',
+            translations: { en: 'Releases' },
+            link: '/releases/',
+          },
         ],
       }),
     ],
