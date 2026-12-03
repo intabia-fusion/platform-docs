@@ -1,0 +1,107 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import { formatReleaseDate, loadReleaseNotes, releaseMediaPath, sectionTitles } from '../../../lib/release-notes';
+import type { ReleaseNote } from '../../../lib/release-notes';
+
+export function getStaticPaths() {
+  return loadReleaseNotes().map((note) => ({ params: { version: `v${note.version}` }, props: { note } }));
+}
+
+interface Props {
+  note: ReleaseNote;
+}
+
+const { note } = Astro.props as Props;
+const sections = (Object.keys(sectionTitles) as Array<keyof typeof sectionTitles>).flatMap((key) => {
+  const changes = note.sections[key];
+  return changes?.length ? [{ key, title: sectionTitles[key], changes }] : [];
+});
+const headings = sections.map(({ key, title }) => ({ depth: 2, slug: key, text: title }));
+const archive = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/ru/releases/`;
+---
+
+<StarlightPage frontmatter={{ title: `Версия ${note.version}`, prev: false, next: false }} {headings}>
+  <p class="metadata">
+    <a href={archive}>Все релизы</a>
+    {note.date && <time datetime={note.date}>{formatReleaseDate(note.date)}</time>}
+    {note.featured === true && <span>Крупное обновление</span>}
+  </p>
+  {sections.map((section) => (
+    <section>
+      <h2 id={section.key}>{section.title}</h2>
+      {section.changes.map((change) => (
+        <article class="change">
+          <h3>{change.title}</h3>
+          {change.description && <p>{change.description}</p>}
+          {change.media && change.media.length > 0 && (
+            <div class="media">
+              {change.media.map((item) => {
+                const src = releaseMediaPath(item.src);
+                if (src === undefined) return null;
+                if (item.type === 'image') {
+                  return (
+                    <a href={src}>
+                      <img src={releaseMediaPath(item.thumbnail) ?? src} alt={item.alt} loading="lazy" decoding="async" />
+                    </a>
+                  );
+                }
+                return (
+                  <figure>
+                    <figcaption>{item.title ?? change.title}</figcaption>
+                    <video controls playsinline preload="none" src={src} poster={releaseMediaPath(item.poster)} aria-label={item.title ?? change.title}>
+                      <a href={src}>Открыть видео</a>
+                    </video>
+                  </figure>
+                );
+              })}
+            </div>
+          )}
+        </article>
+      ))}
+    </section>
+  ))}
+</StarlightPage>
+
+<style>
+  .metadata {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.25rem 1rem;
+    color: var(--sl-color-gray-2);
+  }
+
+  .metadata > *, .change h3, .media > * {
+    margin-block: 0;
+  }
+
+  .change h3 {
+    font-size: var(--sl-text-xl);
+  }
+
+  .media {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+    gap: 0.75rem;
+  }
+
+  .media img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    border-radius: 0.5rem;
+  }
+
+  .media figure {
+    grid-column: 1 / -1;
+  }
+
+  .media video {
+    display: block;
+    margin-top: 0.5rem;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #000;
+    border-radius: 0.5rem;
+  }
+</style>

@@ -1,0 +1,55 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import { formatReleaseDate, loadReleaseNotes } from '../../../lib/release-notes';
+
+export function getStaticPaths() {
+  const locales = process.env.DOCS_EN === '1' ? ['ru', 'en'] : ['ru'];
+  return locales.map((locale) => ({ params: { locale } }));
+}
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const archive = `${base}/ru/releases/`;
+if (Astro.params.locale === 'en') return Astro.redirect(archive);
+const releases = loadReleaseNotes();
+---
+
+<StarlightPage frontmatter={{ title: 'Релизы', description: 'История обновлений Интабия Платформы', prev: false, next: false }}>
+  {releases.length === 0 ? <p>Пока нет опубликованных заметок.</p> : (
+    <ul class="releases">
+      {releases.map((release) => (
+        <li>
+          <a href={`${archive}v${release.version}/`}>Версия {release.version}</a>
+          {release.date && <time datetime={release.date}>{formatReleaseDate(release.date)}</time>}
+          {release.featured === true && <span class="featured">Крупное обновление</span>}
+        </li>
+      ))}
+    </ul>
+  )}
+</StarlightPage>
+
+<style>
+  .releases {
+    list-style: none;
+    padding: 0;
+  }
+
+  .releases li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.25rem 1rem;
+    padding: 0.75rem 1rem;
+    border-radius: 0.75rem;
+    background: var(--sl-color-gray-6);
+  }
+
+  .releases a {
+    font-weight: 600;
+  }
+
+  .releases time, .featured {
+    margin: 0;
+    color: var(--sl-color-gray-2);
+    font-size: var(--sl-text-sm);
+  }
+</style>
