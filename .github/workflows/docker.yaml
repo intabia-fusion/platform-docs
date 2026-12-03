@@ -45,6 +45,8 @@ jobs:
 
       - name: Extract version info
         id: version
+        env:
+          PR_NUMBER: ${{ github.event.pull_request.number }}
         run: |
           if [[ "${{ github.ref }}" == refs/tags/v* ]]; then
             # For tags like v1.0.0
@@ -61,6 +63,11 @@ jobs:
             echo "version=$VERSION" >> $GITHUB_OUTPUT
             echo "is_tag=false" >> $GITHUB_OUTPUT
             echo "📦 Building latest version"
+          elif [[ "$GITHUB_EVENT_NAME" == "pull_request" ]]; then
+            VERSION="pr-$PR_NUMBER"
+            echo "version=$VERSION" >> $GITHUB_OUTPUT
+            echo "is_tag=false" >> $GITHUB_OUTPUT
+            echo "📦 Building pull request: $VERSION"
           else
             # For other branches
             VERSION=${{ github.ref_name }}
@@ -77,9 +84,11 @@ jobs:
           password: ${{ secrets.DOCKER_ACCESS_TOKEN }}
 
       - name: Build Docker image
+        env:
+          IMAGE_TAG: ${{ steps.version.outputs.version }}
         run: |
           chmod +x build.sh
-          ./build.sh ${{ steps.version.outputs.version }}
+          ./build.sh "$IMAGE_TAG"
 
       - name: Push Docker image
         if: github.event_name != 'pull_request'
